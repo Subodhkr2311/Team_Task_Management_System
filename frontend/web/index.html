@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Tasklane — a calm, elegant team task manager.">
+  <meta name="theme-color" content="#1F3A2E">
+  <title>Tasklane</title>
+  <base href="$FLUTTER_BASE_HREF">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #F8F5EE; }
+    #boot {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: #F8F5EE;
+      transition: opacity .35s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1F3A2E;
+      flex-direction: column; gap: 16px;
+    }
+    .logo {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: #1F3A2E; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 30px rgba(31, 58, 46, 0.15);
+    }
+    .logo svg { color: #fff; }
+    .spinner {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2.5px solid rgba(31, 58, 46, 0.18);
+      border-top-color: #1F3A2E;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    body.loaded #boot { opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="boot">
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+    </div>
+    <div class="spinner"></div>
+  </div>
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      document.body.classList.add('loaded');
+      setTimeout(() => { var el = document.getElementById('boot'); if (el) el.remove(); }, 400);
+    });
+  </script>
+</body>
+</html>
